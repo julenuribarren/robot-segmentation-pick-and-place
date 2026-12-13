@@ -360,6 +360,11 @@ def main():
             depth = renderer.render()
         finally:
             renderer.disable_depth_rendering()
+        # Map the range near the table to grayscale for the visual export.
+        table_depth = data.cam_xpos[model.camera("overhead").id, 2] - TABLE_Z
+        depth_preview = np.clip((table_depth + 0.015 - depth) / 0.09, 0, 1)
+        Image.fromarray(np.rint(depth_preview * 255).astype(np.uint8)).save(output / "depth.png")
+
         candidates = inspect_parts(model, data, frame, depth, reference)
         accepted = [c for c in candidates if c["shape_ok"] and c["height_ok"]]
         for candidate in candidates:

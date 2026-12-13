@@ -22,6 +22,6 @@ uv pip install --python .\.venv\Scripts\python.exe -r .\requirements.txt
 
 The scene contains two matching plates in different colors and orientations. Three other plates are rejected because of their height, the size of their hole, or the absence of a hole. The arm picks up both matches and places them in separate destinations.
 
-The script writes an annotated overhead image, a segmentation mask, an animation, and measurements for each part to `outputs/cad/`. If `plate.dxf` is missing, the script generates it. The drawing contains a closed rectangular outline and a centered circle in millimeters. The nominal height is set separately in `HEIGHT_MM`.
+The script writes an annotated overhead image, a depth preview, a segmentation mask, an animation, and measurements for each part to `outputs/cad/`. If `plate.dxf` is missing, the script generates it. The drawing contains a closed rectangular outline and a centered circle in millimeters. The nominal height is set separately in `HEIGHT_MM`.
 
 Run with `--without-target` to verify that the arm stays put when none of the parts match. The results go to `outputs/cad-no-target/`. The RGB-D camera and suction grip are simulated.
