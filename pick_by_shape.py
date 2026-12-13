@@ -1,4 +1,4 @@
-"""Select a part by its DXF outline and measured RGB-D height, then move it."""
+"""Match RGB-D measurements to a DXF outline and a target height, then pick and place the matching parts."""
 import argparse
 import csv
 from math import cos, radians, sin, tan

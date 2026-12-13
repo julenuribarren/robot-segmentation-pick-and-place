@@ -1,10 +1,10 @@
-# Probando GrabCut en una simulación de pick-and-place
+# Trying GrabCut in a pick-and-place simulation
 
-El UR5e busca placas de 60 × 42 mm, con un agujero centrado de 16 mm y 24 mm de alto. La cámara RGB-D localiza las piezas de la mesa y aporta la profundidad. GrabCut refina la máscara. El script compara el contorno en milímetros con `plate.dxf` y la altura con la cota configurada.
+This MuJoCo demo uses a UR5e to find rectangular plates that are 60 × 42 mm, with a centered 16 mm hole and a height of 24 mm. An RGB-D camera locates the parts on the table. GrabCut refines their masks. The script compares each outline to `plate.dxf` in millimeters and checks its measured height against the configured value.
 
-## Preparación
+## Setup
 
-En Windows, desde la carpeta del proyecto, asegúrate de tener Python 3.12 y `uv`. El UR5e de MuJoCo Menagerie debe estar en una carpeta vecina. Si ya la tienes con el modelo, puedes reutilizarla. La revisión probada es `526cc497b73413ecd990200b926be9357c6e6b26`.
+On Windows, use Python 3.12 and `uv`. The script expects MuJoCo Menagerie in a sibling directory. If you already have a checkout containing the UR5e model, you can reuse it. The commands below pin the version used in the demo.
 
 ```powershell
 git clone --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie.git ..\mujoco_menagerie
@@ -14,12 +14,14 @@ uv venv --python 3.12 .venv
 uv pip install --python .\.venv\Scripts\python.exe -r .\requirements.txt
 ```
 
-## Ejecutar
+## Run the demo
 
 ```powershell
 .\.venv\Scripts\python.exe .\pick_by_shape.py
 ```
 
-La escena contiene dos placas válidas con colores y giros distintos, y tres que fallan por altura, diámetro del agujero o ausencia de agujero. El brazo recoge las dos válidas y las deja en destinos separados. Los resultados se guardan en `outputs/cad/`: vista cenital anotada, máscara, animación y medidas por pieza. Si falta `plate.dxf`, el script lo genera. Su lector admite la vista superior de una placa rectangular con un círculo centrado, en milímetros. La altura nominal está en `HEIGHT_MM`.
+The scene contains two matching plates in different colors and orientations. Three other plates are rejected because of their height, the size of their hole, or the absence of a hole. The arm picks up both matches and places them in separate destinations.
 
-La opción `--without-target` comprueba que el brazo no se mueve cuando ninguna pieza coincide y guarda su diagnóstico en `outputs/cad-no-target/`. La cámara y el acople de la ventosa son simulados.
+The script writes an annotated overhead image, a segmentation mask, an animation, and measurements for each part to `outputs/cad/`. If `plate.dxf` is missing, the script generates it. The drawing contains a closed rectangular outline and a centered circle in millimeters. The nominal height is set separately in `HEIGHT_MM`.
+
+Run with `--without-target` to verify that the arm stays put when none of the parts match. The results go to `outputs/cad-no-target/`. The RGB-D camera and suction grip are simulated.
